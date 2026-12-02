@@ -204,7 +204,7 @@ function SaveSlide([string]$name, [string]$title, [string]$description, [string]
 <desc id="description">$safeDescription</desc>
 $defs
 <rect width="1920" height="1080" fill="#050f4a"/>
-<image x="0" y="210" width="1920" height="870" opacity=".035" href="$cloud"/>
+<image x="0" y="210" width="1920" height="870" opacity=".08" href="$cloud"/>
 $background
 <rect width="1920" height="8" fill="url(#accent)"/>
 $slideHeader
