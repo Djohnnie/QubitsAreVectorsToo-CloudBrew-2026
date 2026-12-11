@@ -22,6 +22,7 @@ $cloudbrewIcon = DataUri (Join-Path $resources 'cloudbrew-logo.svg') 'image/svg+
 $speakerPhoto = DataUri (Join-Path $resources 'speaker-photo.jpg') 'image/jpeg'
 $belgiumMap = DataUri (Join-Path $resources 'belgium.png') 'image/png'
 $qrCode = DataUri (Join-Path $resources 'qrcode.svg') 'image/svg+xml'
+$feedbackQrCode = DataUri (Join-Path $resources 'feedback.svg') 'image/svg+xml'
 $zureSvg = [IO.File]::ReadAllText((Join-Path $resources 'zure.svg')).Replace('currentColor', '#ffffff')
 $zureLogo = "data:image/svg+xml;base64,$([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($zureSvg)))"
 $defs = @"
@@ -114,7 +115,7 @@ function ColumnVector8([int]$x, [int]$y, [string[]]$entries, [int]$width = 180, 
         "<g transform='translate($x $y)'>"
         "<path d='M20 0H0V${height}H20 M$rightInset 0H${width}V${height}H$rightInset' fill='none' stroke='#ffffff' stroke-width='4'/>"
         for ($i = 0; $i -lt 8; $i++) {
-            "<text x='$center' y='$($i * $rowGap + 44)' text-anchor='middle' class='math' font-size='$size'>$($entries[$i])</text>"
+            "<text x='$center' y='$(5 + $i * $rowGap + $rowGap / 2)' text-anchor='middle' dominant-baseline='central' class='math' font-size='$size'>$($entries[$i])</text>"
         }
         '</g>'
     ) -join "`n"
@@ -269,10 +270,10 @@ SaveSlide 'slide-03.svg' 'Scan to visit the repository' 'Scan or click the QR co
 
 $chapters = @(
     @{ Title = 'Introduction'; Heading = @('Introduction'); Subtitle = @('What is quantum computing', 'and why do we need it?'); Slide = 5 },
-    @{ Title = 'Quantum Math'; Heading = @('Quantum', 'Math'); Subtitle = @('Is math important in quantum?'); Slide = 20 },
-    @{ Title = 'Vectors'; Heading = @('Vectors'); Subtitle = @('What about vectors and linear algebra?'); Slide = 28 },
-    @{ Title = 'Quantum Logic'; Heading = @('Quantum', 'Logic'); Subtitle = @('How is quantum probability logical?'); Slide = 37 },
-    @{ Title = 'Quantum Code'; Heading = @('Quantum', 'Code'); Subtitle = @('How is Q# related to all of this?'); Slide = 55 }
+    @{ Title = 'Quantum Math'; Heading = @('Quantum', 'Math'); Subtitle = @('Is math important in quantum?'); Slide = 21 },
+    @{ Title = 'Vectors'; Heading = @('Vectors'); Subtitle = @('What about vectors and linear algebra?'); Slide = 29 },
+    @{ Title = 'Quantum Logic'; Heading = @('Quantum', 'Logic'); Subtitle = @('How is quantum probability logical?'); Slide = 38 },
+    @{ Title = 'Quantum Code'; Heading = @('Quantum', 'Code'); Subtitle = @('How is Q# related to all of this?'); Slide = 56 }
 )
 $body = @(
     (Text 100 245 'Agenda' 72 'heading')
@@ -352,55 +353,109 @@ foreach ($reveal in @($false, $true)) {
 
 $illustratedSlides = @(
     @{
-        Title = 'Drug discovery & materials'; Asset = 'molecular-chemistry.svg'
+        Title = 'Quantum randomness'; Asset = 'quantum-randomness.svg'; Slide = 12
         Section = 'INTRODUCTION / REAL-WORLD PROBLEMS'
-        Description = 'Estimating electronic energies along a reaction pathway could help compare candidate catalysts. Quantum simulation is a research target, not a demonstrated near-term drug-discovery advantage.'
-        Note = @('Can we estimate the electronic energy of a catalyst as a reaction proceeds?',
-                 'This is a quantum simulation target, not a demonstrated drug-discovery advantage.')
+        Description = 'Computers usually produce pseudo-random numbers: a deterministic algorithm that looks random but is predictable if you know its seed. A qubit in an equal superposition, measured in the computational basis, gives 0 or 1 with probability one half each, and no hidden algorithm decides which. You do not need a universal quantum computer for this. The ID Quantique QRNG chip, 2.5 by 2.5 millimetres, puts an LED next to a CMOS image sensor: the LED emits a random number of photons, each pixel counts them, and the quantum (Poisson) fluctuations in those counts become random bits. SK Telecom and Samsung built it into the Galaxy A Quantum smartphone in 2020. In March 2025 JPMorganChase and Quantinuum went further and produced 71,313 bits of certified randomness on a 56-qubit quantum computer.'
+        Note = @('Measure a qubit in equal superposition: 0 or 1, each with probability ½. No seed, no pattern.',
+                 'Source: ID Quantique QRNG chip (2.5 × 2.5 mm) in the Samsung Galaxy A Quantum, 2020.')
+        Body = @(
+            "<g transform='translate(-250 330)'>$([IO.File]::ReadAllText((Join-Path $resources 'quantum-randomness.svg')))</g>"
+            (Panel 1140 340 680 500)
+            (Text 1190 395 'NO QUANTUM COMPUTER NEEDED' 22 'label')
+            (Text 1190 450 'A QRNG chip in your phone' 36 'heading')
+            '<rect x="1190" y="485" width="580" height="170" rx="14" fill="#050f4a" stroke="#304580" stroke-width="3"/>'
+            '<path d="M1220 610V585A35 35 0 0 1 1290 585V610Z" fill="#e7d450"/><path d="M1212 610H1298" stroke="#e7d450" stroke-width="6" stroke-linecap="round"/>'
+            '<g fill="#f6f0c0"><circle cx="1325" cy="560" r="6"/><circle cx="1360" cy="590" r="6"/><circle cx="1390" cy="545" r="6"/><circle cx="1415" cy="600" r="6"/><circle cx="1340" cy="625" r="6"/></g>'
+            '<g fill="none" stroke="#8da9ff" stroke-width="3"><rect x="1450" y="520" width="26" height="26"/><rect x="1480" y="520" width="26" height="26"/><rect x="1510" y="520" width="26" height="26"/><rect x="1540" y="520" width="26" height="26"/><rect x="1450" y="550" width="26" height="26"/><rect x="1480" y="550" width="26" height="26"/><rect x="1510" y="550" width="26" height="26"/><rect x="1540" y="550" width="26" height="26"/><rect x="1450" y="580" width="26" height="26"/><rect x="1480" y="580" width="26" height="26"/><rect x="1510" y="580" width="26" height="26"/><rect x="1540" y="580" width="26" height="26"/><rect x="1450" y="610" width="26" height="26"/><rect x="1480" y="610" width="26" height="26"/><rect x="1510" y="610" width="26" height="26"/><rect x="1540" y="610" width="26" height="26"/></g>'
+            '<g fill="#e7d450"><rect x="1483" y="523" width="20" height="20"/><rect x="1453" y="553" width="20" height="20"/><rect x="1543" y="553" width="20" height="20"/><rect x="1513" y="583" width="20" height="20"/><rect x="1483" y="613" width="20" height="20"/><rect x="1543" y="613" width="20" height="20"/></g>'
+            "<path d='M1585 578H1625' fill='none' stroke='#e7d450' stroke-width='4' marker-end='url(#arrow)'/>"
+            '<text x="1645" y="590" font-family="Consolas, monospace" font-size="32" fill="#e7d450">0110</text>'
+            '<text x="1255" y="685" text-anchor="middle" font-size="20">LED</text>'
+            '<text x="1508" y="685" text-anchor="middle" font-size="20">IMAGE SENSOR</text>'
+            (Lines 1190 730 @('An LED emits a random number of photons;', 'each pixel counts the ones it catches.', 'Those quantum fluctuations become bits.') 25 38)
+        ) -join "`n"
     },
     @{
-        Title = 'Optimization & climate logistics'; Asset = 'global-logistics.svg'
+        Title = 'Drug discovery & materials'; Asset = 'molecular-chemistry.svg'; Slide = 13
         Section = 'INTRODUCTION / REAL-WORLD PROBLEMS'
-        Description = 'Route deliveries to minimize estimated emissions while meeting deadlines. A hybrid method uses a quantum subroutine with a classical optimizer; a quantum-inspired method runs entirely on classical hardware.'
-        Note = @('Which routes minimize emissions while meeting every delivery deadline?',
-                 'A hybrid solver uses a quantum subroutine; a quantum-inspired solver runs entirely classically.')
+        Description = 'In October 2025 Google reported in Nature that its Quantum Echoes algorithm ran on the 105-qubit Willow chip about 13,000 times faster than the best known classical method on a supercomputer, and that the result can be checked on another quantum computer. With UC Berkeley it applied the idea to 15- and 28-atom molecules and matched NMR measurements. It is a proof of principle for molecular structure, not yet a drug-discovery advantage; hybrid workflows such as IonQ with AstraZeneca speed up pipelines but are not faster than the best classical chemistry.'
+        Note = @('Oct 2025: Google''s Willow chip ran "Quantum Echoes" ~13,000× faster than a supercomputer.',
+                 'Tested on 15- and 28-atom molecules, it matched NMR. A proof of principle, not a new drug yet.')
     },
     @{
-        Title = 'Post-quantum cryptography & security'; Asset = 'cryptography-security.svg'
+        Title = 'Quantum sensing & GPS-free navigation'; Asset = 'quantum-navigation.svg'; Slide = 14
         Section = 'INTRODUCTION / REAL-WORLD PROBLEMS'
-        Description = 'A sufficiently large fault-tolerant quantum computer could threaten RSA and elliptic-curve cryptography. Migration is a classical computing task today: NIST specifies ML-KEM for key establishment and ML-DSA and SLH-DSA for signatures.'
-        Note = @('RSA and ECC face a future quantum threat. Migrate on classical hardware now.',
-                 'Use ML-KEM for key establishment; ML-DSA or SLH-DSA for digital signatures.')
+        Description = 'GPS signals are weak and easy to jam. Quantum sensors use the same superposition that powers qubits to measure tiny changes in magnetic fields, gravity or acceleration; matching them against a map of the Earth gives a position without satellites. In September 2026 the US Defense Innovation Unit reported that an Embraer 170 flew 4 hours 23 minutes over the Pacific without GPS, with 89% better position accuracy than conventional backup navigation. This is quantum sensing, not quantum computing, and it is already being flight-tested.'
+        Note = @('Sept 2026: a test jet flew 4 h 23 min without GPS, steering by a quantum magnetic sensor.',
+                 'Quantum sensing, not computing: superposition makes atoms extremely sensitive detectors.')
     },
     @{
-        Title = 'Electron spin'; Asset = 'electron-spin.svg'
+        Title = 'Post-quantum cryptography & security'; Asset = 'cryptography-security.svg'; Slide = 15
+        Section = 'INTRODUCTION / REAL-WORLD PROBLEMS'
+        Description = 'No RSA-2048 key has been broken by a quantum computer, but the estimated number of noisy physical qubits needed keeps falling: about 20 million in 2019 (Gidney and Ekerå), under one million in 2025 (Gidney), and around 100,000 in 2026 preprints that assume newer error-correcting codes. Encrypted data recorded today could be decrypted later. NIST standardized ML-KEM, ML-DSA and SLH-DSA in 2024, selected HQC as a backup in 2025, and plans to deprecate RSA and elliptic-curve cryptography after 2030 and disallow them after 2035. Hybrid ML-KEM key exchange already runs by default in Chrome and Cloudflare, on classical hardware.'
+        Note = @('Not broken yet, but "harvest now, decrypt later" makes today''s encrypted data a target.',
+                 'Migrate on classical hardware now: ML-KEM for key exchange, ML-DSA or SLH-DSA to sign.')
+        Body = @(
+            (Panel 100 340 820 500)
+            (Text 150 400 'QUBITS ESTIMATED TO BREAK RSA-2048' 22 'label')
+            (Text 150 480 '2019' 30 'heading')
+            (Text 150 515 'Gidney & Ekerå' 22)
+            '<rect x="360" y="452" width="360" height="44" rx="8" fill="url(#accent)"/>'
+            (Text 740 486 '~20 million' 28)
+            (Text 150 600 '2025' 30 'heading')
+            (Text 150 635 'Gidney' 22)
+            '<rect x="360" y="572" width="218" height="44" rx="8" fill="url(#accent)"/>'
+            (Text 598 606 '< 1 million' 28)
+            (Text 150 720 '2026' 30 'heading')
+            (Text 150 755 'preprints' 22)
+            '<rect x="360" y="692" width="109" height="44" rx="8" fill="url(#accent)"/>'
+            (Text 489 726 '~100,000' 28)
+            (Text 150 810 'Noisy physical qubits, log scale. Hardware assumptions differ.' 21)
+            (Panel 960 340 860 500)
+            (Text 1010 400 'MIGRATION TIMELINE' 22 'label')
+            '<path d="M1060 445V785" stroke="#304580" stroke-width="4"/>'
+            '<g fill="#e7d450"><circle cx="1060" cy="462" r="9"/><circle cx="1060" cy="542" r="9"/><circle cx="1060" cy="622" r="9"/><circle cx="1060" cy="702" r="9"/><circle cx="1060" cy="782" r="9"/></g>'
+            (Text 1095 472 '2024' 28 'heading')
+            (Text 1205 472 'NIST: ML-KEM, ML-DSA, SLH-DSA' 26)
+            (Text 1095 552 '2025' 28 'heading')
+            (Text 1205 552 'NIST picks HQC as a backup KEM' 26)
+            (Text 1095 632 'Now' 28 'heading')
+            (Text 1205 632 'Hybrid ML-KEM in Chrome, Cloudflare' 26)
+            (Text 1095 712 '2030' 28 'heading')
+            (Text 1205 712 'NIST: RSA and ECC deprecated' 26)
+            (Text 1095 792 '2035' 28 'heading')
+            (Text 1205 792 'NIST: RSA and ECC disallowed' 26)
+        ) -join "`n"
+    },
+    @{
+        Title = 'Electron spin'; Asset = 'electron-spin.svg'; Slide = 8
         Section = 'INTRODUCTION / QUANTUM CONCEPTS'
         Description = 'Schematic, not a normalized equation: spin up and spin down along the z axis form a basis. An equal superposition has amplitude one over the square root of two for each; measuring along z gives just one outcome.'
         Note = @('Schematic, not a normalized equation. The arrows label spin along z, not literal rotation.',
                  'In an equal superposition, measuring along z gives one result: up or down, each with probability 1/2.')
     },
     @{
-        Title = "Schr$([char]0x00F6)dinger's cat"; Asset = 'schrodingers-cat.svg'
+        Title = "Schr$([char]0x00F6)dinger's cat"; Asset = 'schrodingers-cat.svg'; Slide = 9
         Section = 'INTRODUCTION / QUANTUM CONCEPTS'
         Description = 'In the cat thought experiment a microscopic event determines a macroscopic outcome. Alive and dead are alternatives, not two observations of the same cat.'
         Note = 'A microscopic event determines the fate of the cat. Opening the box reveals one outcome, not both.'
     },
     @{
-        Title = 'Entangled electrons'; Asset = 'entangled-electrons.svg'
+        Title = 'Entangled electrons'; Asset = 'entangled-electrons.svg'; Slide = 10
         Section = 'INTRODUCTION / QUANTUM CONCEPTS'
-        Description = 'For this Bell state, measuring both qubits in the computational (Z) basis yields 00 or 11 with probability one half each. A classical mixture can give identical counts. Q# example 5 on slide 60 inspects the coherent state amplitudes.'
+        Description = 'For this Bell state, measuring both qubits in the computational (Z) basis yields 00 or 11 with probability one half each. A classical mixture can give identical counts. Q# example 5 on slide 61 inspects the coherent state amplitudes.'
         Note = @('For this Bell state, measuring both qubits in the Z basis gives 00 or 11, each with probability 1/2.',
-                 'A classical mixture can match those counts. Q# example 5 (slide 60) inspects the amplitudes instead.')
+                 'A classical mixture can match those counts. Q# example 5 (slide 61) inspects the amplitudes instead.')
     }
 )
 for ($i = 0; $i -lt $illustratedSlides.Count; $i++) {
     $illustratedSlide = $illustratedSlides[$i]
     $illustration = [IO.File]::ReadAllText((Join-Path $resources $illustratedSlide.Asset))
-    $slideNumber = 8 + $i
-    $illustrationY = if ($slideNumber -eq 11) { 300 } else { 330 }
+    $slideNumber = $illustratedSlide.Slide
+    $illustrationY = if ($slideNumber -eq 8) { 300 } else { 330 }
     $body = @(
         (Text 100 245 $illustratedSlide.Title 64 'heading')
-        "<g transform='translate(100 $illustrationY)'>$illustration</g>"
+        if ($illustratedSlide.Body) { $illustratedSlide.Body } else { "<g transform='translate(100 $illustrationY)'>$illustration</g>" }
         if ($illustratedSlide.Note) {
             (Lines 100 902 $illustratedSlide.Note 28 40)
         }
@@ -417,11 +472,14 @@ $body = @(
     '<text x="960" y="730" text-anchor="middle" font-size="26">The Character of Physical Law, 1965</text>'
     '<text x="960" y="805" text-anchor="middle" font-size="28">Born 11 May 1918, Richard Feynman won the 1965 Nobel Prize in Physics and died on 15 February 1988.</text>'
 ) -join "`n"
-SaveSlide 'slide-14.svg' 'A Feynman quote' 'Richard Feynman, in The Character of Physical Law (1965): I think I can safely say that nobody understands quantum mechanics. Born 11 May 1918, Richard Feynman won the 1965 Nobel Prize in Physics and died on 15 February 1988.' $body '14' 'INTRODUCTION / QUANTUM MECHANICS'
+SaveSlide 'slide-11.svg' 'A Feynman quote' 'Richard Feynman, in The Character of Physical Law (1965): I think I can safely say that nobody understands quantum mechanics. Born 11 May 1918, Richard Feynman won the 1965 Nobel Prize in Physics and died on 15 February 1988.' $body '11' 'INTRODUCTION / QUANTUM MECHANICS'
 
 $hardwareSlides = @(
     @{
         Title = 'A quantum computer'; Asset = 'quantum-computer.jpg'
+        # Shrink the photo so the cryostat is not cut off at the top and bottom.
+        # The margins are filled with the photo's own near-black background.
+        Scale = 0.8; Fill = '#010101'
         Description = 'A photograph of the suspended cryogenic assembly of a quantum computer.'
     },
     @{
@@ -456,8 +514,30 @@ $hardwareSlides = @(
 for ($i = 0; $i -lt $hardwareSlides.Count; $i++) {
     $hardware = $hardwareSlides[$i]
     $photo = DataUri (Join-Path $resources $hardware.Asset) 'image/jpeg'
+    $scale = if ($hardware.Scale) { [double]$hardware.Scale } else { 1.0 }
+    $photoWidth = 1920 * $scale
+    $photoHeight = 1080 * $scale
+    $photoX = (1920 - $photoWidth) / 2
+    $photoY = (1080 - $photoHeight) / 2
+    $photoFill = @()
+    $photoFade = @()
+    if ($hardware.Fill) {
+        # Fill the margins around a shrunken photo and fade its top and bottom edges into that fill,
+        # so the cut-off edges of the photo itself do not show as hard lines.
+        $fill = $hardware.Fill
+        $fadeHeight = 120
+        $bottomFadeY = $photoY + $photoHeight - $fadeHeight
+        $photoFill = @("<rect width='1920' height='1080' fill='$fill'/>")
+        $photoFade = @(
+            "<linearGradient id='photo-edge-fade' x1='0' y1='0' x2='0' y2='1'><stop stop-color='$fill'/><stop offset='1' stop-color='$fill' stop-opacity='0'/></linearGradient>"
+            "<rect x='$photoX' y='$photoY' width='$photoWidth' height='$fadeHeight' fill='url(#photo-edge-fade)'/>"
+            "<rect x='$photoX' y='$bottomFadeY' width='$photoWidth' height='$fadeHeight' fill='url(#photo-edge-fade)' transform='rotate(180 960 $($bottomFadeY + $fadeHeight / 2))'/>"
+        )
+    }
     $photoBackground = @(
-        "<image class='hardware-photo' x='0' y='0' width='1920' height='1080' preserveAspectRatio='xMidYMid meet' href='$photo'/>"
+        $photoFill
+        "<image class='hardware-photo' x='$photoX' y='$photoY' width='$photoWidth' height='$photoHeight' preserveAspectRatio='xMidYMid meet' href='$photo'/>"
+        $photoFade
         '<defs>'
         '<linearGradient id="photo-top-scrim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#050f4a" stop-opacity=".72"/><stop offset=".65" stop-color="#050f4a" stop-opacity=".52"/><stop offset="1" stop-color="#050f4a" stop-opacity="0"/></linearGradient>'
         '<linearGradient id="photo-bottom-scrim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#050f4a" stop-opacity="0"/><stop offset=".35" stop-color="#050f4a" stop-opacity=".48"/><stop offset="1" stop-color="#050f4a" stop-opacity=".72"/></linearGradient>'
@@ -465,7 +545,7 @@ for ($i = 0; $i -lt $hardwareSlides.Count; $i++) {
         '<rect width="1920" height="380" fill="url(#photo-top-scrim)"/>'
         '<rect y="780" width="1920" height="300" fill="url(#photo-bottom-scrim)"/>'
     ) -join "`n"
-    $slideNumber = 15 + $i
+    $slideNumber = 16 + $i
     $body = Text 100 245 $hardware.Title 64 'heading'
     if ($hardware.Caption) {
         $body += "`n" + '<rect x="100" y="762" width="1720" height="206" rx="16" fill="#20164d" fill-opacity=".78"/>'
@@ -480,14 +560,14 @@ $body = @(
     '<text x="650" y="665" text-anchor="middle" class="math" font-size="250">0</text>'
     '<text x="1270" y="665" text-anchor="middle" class="math" font-size="250">1</text>'
 ) -join "`n"
-SaveSlide 'slide-21.svg' 'Classical bits' 'A classical bit stores one definite binary value, zero or one. Unlike a qubit, it cannot describe a probability amplitude and measuring it reveals no additional relative phase.' $body '21' 'QUANTUM MATH / CLASSICAL VS. QUANTUM'
+SaveSlide 'slide-22.svg' 'Classical bits' 'A classical bit stores one definite binary value, zero or one. Unlike a qubit, it cannot describe a probability amplitude and measuring it reveals no additional relative phase.' $body '22' 'QUANTUM MATH / CLASSICAL VS. QUANTUM'
 
 $body = @(
     (Text 100 245 'Quantum bits or qubits' 72 'heading')
     (Ket 650 645 '0' 170)
     (Ket 1270 645 '1' 170)
 ) -join "`n"
-SaveSlide 'slide-22.svg' 'Quantum bits or qubits' 'Ket zero and ket one form the computational basis. A pure qubit state is represented by a normalized complex vector in this basis; multiplying both amplitudes by the same phase does not change the physical state.' $body '22' 'QUANTUM MATH / CLASSICAL VS. QUANTUM'
+SaveSlide 'slide-23.svg' 'Quantum bits or qubits' 'Ket zero and ket one form the computational basis. A pure qubit state is represented by a normalized complex vector in this basis; multiplying both amplitudes by the same phase does not change the physical state.' $body '23' 'QUANTUM MATH / CLASSICAL VS. QUANTUM'
 
 $superpositionTitles = @('Qubits in superposition', 'Normalized qubit amplitudes', 'Complex qubit amplitudes')
 $superpositionDescriptions = @(
@@ -513,7 +593,7 @@ for ($stage = 0; $stage -lt $superpositionTitles.Count; $stage++) {
             '<text x="100" y="930" font-size="28">a, b, c, d are real numbers; <tspan class="math" font-style="italic" style="fill:#e2e7f4">i</tspan>&#xB2; = &#x2212;1.</text>'
         }
     ) -join "`n"
-    $slideNumber = 23 + $stage
+    $slideNumber = 24 + $stage
     SaveSlide ('slide-{0:00}.svg' -f $slideNumber) $superpositionTitles[$stage] $superpositionDescriptions[$stage] $body ('{0:00}' -f $slideNumber) 'QUANTUM MATH / CLASSICAL VS. QUANTUM'
 }
 
@@ -542,7 +622,7 @@ $body = @(
     '<text x="960" y="450" text-anchor="middle" class="heading" style="font-size:52px">2 qubits</text>'
     "<text x='960' y='610' text-anchor='middle' class='math' font-size='104'>$($jointStateTerms[2] -join ' + ')</text>"
 ) -join "`n"
-SaveSlide 'slide-26.svg' 'Two qubits: four amplitudes' 'A two-qubit pure state expands as alpha ket 00 plus beta ket 01 plus gamma ket 10 plus delta ket 11. The four amplitudes must have total squared magnitude one.' $body '26' 'QUANTUM MATH / CLASSICAL VS. QUANTUM'
+SaveSlide 'slide-27.svg' 'Two qubits: four amplitudes' 'A two-qubit pure state expands as alpha ket 00 plus beta ket 01 plus gamma ket 10 plus delta ket 11. The four amplitudes must have total squared magnitude one.' $body '27' 'QUANTUM MATH / CLASSICAL VS. QUANTUM'
 
 $body = @(
     (Text 100 245 'The potential power of quantum' 68 'heading')
@@ -554,7 +634,7 @@ $body = @(
     "<text x='960' y='760' text-anchor='middle' class='math' font-size='40'>$($indexedStateTerms[4][0..7] -join ' + ')</text>"
     "<text x='960' y='815' text-anchor='middle' class='math' font-size='40'>+ $($indexedStateTerms[4][8..15] -join ' + ')</text>"
 ) -join "`n"
-SaveSlide 'slide-27.svg' 'More qubits, exponentially more amplitudes' 'The full pure-state expansions for two, three, and four qubits have four, eight, and sixteen amplitude entries respectively, one per computational-basis state in binary order. These count entries, not independent physical parameters.' $body '27' 'QUANTUM MATH / CLASSICAL VS. QUANTUM'
+SaveSlide 'slide-28.svg' 'More qubits, exponentially more amplitudes' 'The full pure-state expansions for two, three, and four qubits have four, eight, and sixteen amplitude entries respectively, one per computational-basis state in binary order. These count entries, not independent physical parameters.' $body '28' 'QUANTUM MATH / CLASSICAL VS. QUANTUM'
 
 $body = (Text 100 245 'The Bloch sphere' 72 'heading')
 for ($sphere = 0; $sphere -lt 2; $sphere++) {
@@ -583,7 +663,7 @@ for ($sphere = 0; $sphere -lt 2; $sphere++) {
         '</g>'
     ) -join "`n"
 }
-SaveSlide 'slide-29.svg' 'The Bloch sphere' 'A pure qubit state corresponds to a unit vector in complex two-dimensional Hilbert space up to global phase. These states form the complex projective line CP¹, represented by the surface of the Bloch sphere. Interior points represent mixed states.' $body '29' 'VECTORS / THE COMPLEX PROJECTIVE LINE CP¹'
+SaveSlide 'slide-30.svg' 'The Bloch sphere' 'A pure qubit state corresponds to a unit vector in complex two-dimensional Hilbert space up to global phase. These states form the complex projective line CP¹, represented by the surface of the Bloch sphere. Interior points represent mixed states.' $body '30' 'VECTORS / THE COMPLEX PROJECTIVE LINE CP¹'
 
 $stateExamples = @(
     @{
@@ -622,9 +702,9 @@ for ($stateIndex = 0; $stateIndex -lt $stateExamples.Count; $stateIndex++) {
         "<text x='420' y='410' text-anchor='middle' dominant-baseline='central' class='math' font-size='80'>$ket</text>"
         '<text x="540" y="410" text-anchor="middle" dominant-baseline="central" class="math" font-size="64">=</text>'
         if ($state.Ket -eq '+') {
-            (ColumnVector 600 320 '' '' 130 54)
-            "<g transform='translate(655 350) scale(.7)'>$(InvSqrt2 0 0)</g>"
-            "<g transform='translate(655 440) scale(.7)'>$(InvSqrt2 0 0)</g>"
+            '<path d="M620 300H600V520H620 M740 300H760V520H740" fill="none" stroke="#ffffff" stroke-width="4"/>'
+            "<g transform='translate(645 340) scale(.7)'>$(InvSqrt2 0 0)</g>"
+            "<g transform='translate(645 450) scale(.7)'>$(InvSqrt2 0 0)</g>"
             '<g class="state-expansion" transform="translate(570 600)">'
             (InvSqrt2 -365 -15)
             "<text x='-245' y='20' class='math' font-size='58'>$zeroKet</text>"
@@ -674,7 +754,7 @@ for ($stateIndex = 0; $stateIndex -lt $stateExamples.Count; $stateIndex++) {
         '<circle r="7" fill="#ffffff"/>'
         '</g>'
     ) -join "`n"
-    $slideNumber = 30 + $stateIndex
+    $slideNumber = 31 + $stateIndex
     SaveSlide ('slide-{0:00}.svg' -f $slideNumber) $state.Title "$($state.Description) The Bloch polar angle from the north pole is $($state.Angle) degrees." $body ('{0:00}' -f $slideNumber) 'VECTORS / QUBIT STATES'
 }
 
@@ -739,7 +819,7 @@ for ($stateIndex = 0; $stateIndex -lt $stateExamples.Count; $stateIndex++) {
     ) -join "`n"
 }
 $body += Text 100 925 'Measure from +z. The amplitudes use the half-angle; complex phases need a second angle.' 28
-SaveSlide 'slide-33.svg' 'From amplitudes to Bloch angles' 'Three wireframe Bloch spheres show ket zero at the north pole, ket one at the south pole, and the equal positive superposition ket plus along positive x. For normalized real nonnegative amplitudes, alpha = cos(theta/2), beta = sin(theta/2), and theta = 2 arccos(alpha). The worked calculations give 0, 180, and 90 degrees respectively, with angle labels and arcs on the spheres. General complex states also require an azimuthal angle for relative phase.' $body '33' 'VECTORS / BLOCH ANGLES'
+SaveSlide 'slide-34.svg' 'From amplitudes to Bloch angles' 'Three wireframe Bloch spheres show ket zero at the north pole, ket one at the south pole, and the equal positive superposition ket plus along positive x. For normalized real nonnegative amplitudes, alpha = cos(theta/2), beta = sin(theta/2), and theta = 2 arccos(alpha). The worked calculations give 0, 180, and 90 degrees respectively, with angle labels and arcs on the spheres. General complex states also require an azimuthal angle for relative phase.' $body '34' 'VECTORS / BLOCH ANGLES'
 
 $body = @(
     (Text 100 245 'Two qubits: four basis states' 68 'heading')
@@ -771,7 +851,7 @@ $body += @(
     "<g transform='translate(305 875) scale(.75)'>$(Fraction 0 0 '1' '2' -Compact)</g>"
     '<text x="410" y="910" class="math" font-size="40">(|&#x2009;00&#x2009;&#x27E9;&#x2002;+&#x2002;|&#x2009;01&#x2009;&#x27E9;&#x2002;+&#x2002;|&#x2009;10&#x2009;&#x27E9;&#x2002;+&#x2002;|&#x2009;11&#x2009;&#x27E9;)</text>'
 ) -join "`n"
-SaveSlide 'slide-34.svg' 'Two qubits and the joint state' 'Five four-entry column matrices in the ordered basis ket 00, ket 01, ket 10, ket 11. Each computational-basis state has a single 1 in its corresponding row and zeros elsewhere. The equal positive superposition ket plus plus has amplitude 1/2 in every row and equals one half times the sum of all four basis kets.' $body '34' 'VECTORS / MULTI-QUBIT STATES'
+SaveSlide 'slide-35.svg' 'Two qubits and the joint state' 'Five four-entry column matrices in the ordered basis ket 00, ket 01, ket 10, ket 11. Each computational-basis state has a single 1 in its corresponding row and zeros elsewhere. The equal positive superposition ket plus plus has amplitude 1/2 in every row and equals one half times the sum of all four basis kets.' $body '35' 'VECTORS / MULTI-QUBIT STATES'
 
 $body = @(
     (Text 100 245 'The tensor product' 68 'heading')
@@ -783,23 +863,25 @@ $body = @(
     (ColumnVector4 1140 430 @('&#x03B1;&#x03B3;', '&#x03B1;&#x03B4;', '&#x03B2;&#x03B3;', '&#x03B2;&#x03B4;') 280 64)
     '<text x="960" y="850" text-anchor="middle" font-size="30">For product states: multiply each entry by the entire second column.</text>'
 ) -join "`n"
-SaveSlide 'slide-35.svg' 'Tensor product of two state columns' 'The tensor product of the columns alpha beta and gamma delta is the four-entry column alpha gamma, alpha delta, beta gamma, beta delta. This Kronecker product combines two single-qubit pure states into a product state.' $body '35' 'VECTORS / MULTI-QUBIT STATES'
+SaveSlide 'slide-36.svg' 'Tensor product of two state columns' 'The tensor product of the columns alpha beta and gamma delta is the four-entry column alpha gamma, alpha delta, beta gamma, beta delta. This Kronecker product combines two single-qubit pure states into a product state.' $body '36' 'VECTORS / MULTI-QUBIT STATES'
 
 $body = @(
     (Text 100 245 'Three qubits: exponential state space' 68 'heading')
-    '<text x="960" y="340" text-anchor="middle" class="math" font-size="44">|&#x03C8;&#x27E9; &#x2297; |&#x03C6;&#x27E9; &#x2297; |&#x03C7;&#x27E9;</text>'
-    (ColumnVector 250 430 '&#x03B1;' '&#x03B2;' 140 72)
-    '<text x="430" y="565" text-anchor="middle" class="math" font-size="64">&#x2297;</text>'
-    (ColumnVector 500 430 '&#x03B3;' '&#x03B4;' 140 72)
-    '<text x="680" y="565" text-anchor="middle" class="math" font-size="64">&#x2297;</text>'
-    (ColumnVector 750 430 '&#x03B5;' '&#x03B6;' 140 72)
-    '<text x="930" y="565" text-anchor="middle" class="math" font-size="64">=</text>'
-    (ColumnVector8 1040 350 @('&#x03B1;&#x03B3;&#x03B5;', '&#x03B1;&#x03B3;&#x03B6;', '&#x03B1;&#x03B4;&#x03B5;', '&#x03B1;&#x03B4;&#x03B6;', '&#x03B2;&#x03B3;&#x03B5;', '&#x03B2;&#x03B3;&#x03B6;', '&#x03B2;&#x03B4;&#x03B5;', '&#x03B2;&#x03B4;&#x03B6;') 220 38)
-    '<text x="1380" y="430" class="math" font-size="38">Ordered basis:</text>'
-    (Lines 1380 480 @('|000⟩ through |111⟩', '8 entries = 2³', 'n qubits: 2ⁿ entries') 30 50)
+    '<text x="960" y="365" text-anchor="middle" class="math" font-size="54">|&#x2009;&#x03A8;&#x2009;&#x27E9;&#x2002;=&#x2002;|&#x2009;&#x03C8;&#x2009;&#x27E9;&#x2002;&#x2297;&#x2002;|&#x2009;&#x03C6;&#x2009;&#x27E9;&#x2002;&#x2297;&#x2002;|&#x2009;&#x03C7;&#x2009;&#x27E9;</text>'
+    (ColumnVector 160 541 '&#x03B1;' '&#x03B2;' 140 72)
+    '<text x="390" y="631" text-anchor="middle" dominant-baseline="central" class="math" font-size="72">&#x2297;</text>'
+    (ColumnVector 480 541 '&#x03B3;' '&#x03B4;' 140 72)
+    '<text x="710" y="631" text-anchor="middle" dominant-baseline="central" class="math" font-size="72">&#x2297;</text>'
+    (ColumnVector 800 541 '&#x03B5;' '&#x03B6;' 140 72)
+    '<text x="1030" y="631" text-anchor="middle" dominant-baseline="central" class="math" font-size="64">=</text>'
+    (ColumnVector8 1120 410 @('&#x03B1;&#x03B3;&#x03B5;', '&#x03B1;&#x03B3;&#x03B6;', '&#x03B1;&#x03B4;&#x03B5;', '&#x03B1;&#x03B4;&#x03B6;', '&#x03B2;&#x03B3;&#x03B5;', '&#x03B2;&#x03B3;&#x03B6;', '&#x03B2;&#x03B4;&#x03B5;', '&#x03B2;&#x03B4;&#x03B6;') 220 40 54)
+    '<text x="1440" y="560" font-size="32" font-weight="700" fill="#ffffff">Ordered basis</text>'
+    '<text x="1440" y="615" font-size="30"><tspan class="math" font-size="34">|&#x2009;000&#x2009;&#x27E9;</tspan> &#x2192; <tspan class="math" font-size="34">|&#x2009;111&#x2009;&#x27E9;</tspan></text>'
+    '<text x="1440" y="670" font-size="30">8 entries = 2<tspan baseline-shift="super" font-size="20">3</tspan></text>'
+    '<text x="1440" y="725" font-size="30">n qubits: 2<tspan baseline-shift="super" font-size="20">n</tspan> entries</text>'
     (Text 100 930 'The expanded column doubles per qubit; here its three factors determine all eight entries.' 28)
 ) -join "`n"
-SaveSlide 'slide-36.svg' 'Three-qubit tensor product' 'Three single-qubit columns determine all eight entries of this product state, one for each basis ket from |000⟩ through |111⟩ in binary order. An expanded n-qubit pure-state column has 2ⁿ entries; for a product state these are not independent inputs.' $body '36' 'VECTORS / MULTI-QUBIT STATES'
+SaveSlide 'slide-37.svg' 'Three-qubit tensor product' 'Three single-qubit columns determine all eight entries of this product state, one for each basis ket from |000⟩ through |111⟩ in binary order. An expanded n-qubit pure-state column has 2ⁿ entries; for a product state these are not independent inputs.' $body '37' 'VECTORS / MULTI-QUBIT STATES'
 
 function Matrix4([int]$x, [int]$y, [string[]]$entries) {
     @(
@@ -877,7 +959,13 @@ function GateBloch([int]$x, [int]$y, [double[]]$axis, [double[]]$start, [bool]$r
 
 function GateEntry([int]$x, [int]$y, [string]$value) {
     if ($value -eq '-1/sqrt(2)') {
-        "<text x='$x' y='$($y + 16)' text-anchor='middle' class='math' font-size='44'>&#x2212;1/&#x221A;2</text>"
+        # Minus sits on the fraction bar (y - 8); the pair is centred on the column.
+        @(
+            "<g class='gate-fraction gate-fraction-negative'>"
+            "<path d='M$($x - 58) $($y - 8)H$($x - 34)' stroke='#ffffff' stroke-width='3'/>"
+            "<g transform='translate($($x - 26) $($y - 20)) scale(.8)'>$(Fraction 0 0 '1' '&#x221A;2')</g>"
+            '</g>'
+        ) -join "`n"
     } elseif ($value -eq '1/sqrt(2)') {
         $numerator = '1'
         "<g class='gate-fraction' transform='translate($($x - 40) $($y - 20)) scale(.8)'>$(Fraction 0 0 $numerator '&#x221A;2')</g>"
@@ -963,7 +1051,7 @@ $gates = @(
 for ($i = 0; $i -lt $gates.Count; $i++) {
     $gate = $gates[$i]
     $name = $gate.Name
-    $number = 38 + 3 * $i
+    $number = 39 + 3 * $i
     $body = @(
         (Text 100 245 "$name gate: circuit and unitary transformation" 68 'heading')
         (Text 100 315 $(if ($name -eq 'Y') { 'Pauli Y / circuit kets shown up to global phase' } else { $gate.Label }) 28)
@@ -1037,7 +1125,7 @@ $body = @(
     '<text x="1120" y="795" class="math" font-size="38">CNOT|11&#x27E9; = |10&#x27E9;</text>'
     '</g>'
 ) -join "`n"
-SaveSlide 'slide-50.svg' 'CNOT gate: circuit and unitary transformation' 'Controlled NOT with the first qubit as control and second as target. The four-by-four unitary transformation fixes 00 and 01 and exchanges 10 and 11.' $body '50' 'QUANTUM LOGIC / GATES AND CIRCUITS'
+SaveSlide 'slide-51.svg' 'CNOT gate: circuit and unitary transformation' 'Controlled NOT with the first qubit as control and second as target. The four-by-four unitary transformation fixes 00 and 01 and exchanges 10 and 11.' $body '51' 'QUANTUM LOGIC / GATES AND CIRCUITS'
 
 $body = @(
     (Text 100 245 'CNOT: multiply and reverse' 68 'heading')
@@ -1057,7 +1145,7 @@ for ($direction = 0; $direction -lt 2; $direction++) {
         "<text x='1420' y='$($y + 140)' class='math' font-size='48'>|1$(if ($direction -eq 0) { '1' } else { '0' })&#x27E9;</text>"
     ) -join "`n"
 }
-SaveSlide 'slide-51.svg' 'CNOT gate: unitary transformation' 'Concrete forward and reverse four-by-four unitary transformations map ket 10 to ket 11 and back. CNOT is its own inverse.' $body '51' 'QUANTUM LOGIC / GATES AND CIRCUITS'
+SaveSlide 'slide-52.svg' 'CNOT gate: unitary transformation' 'Concrete forward and reverse four-by-four unitary transformations map ket 10 to ket 11 and back. CNOT is its own inverse.' $body '52' 'QUANTUM LOGIC / GATES AND CIRCUITS'
 
 function GateColumn4([int]$x, [int]$y, [string[]]$entries) {
     # Four-entry column, 280 tall; 1/sqrt(2) entries render as compact fractions.
@@ -1110,7 +1198,7 @@ $body = @(
     "<path d='M1235 755H1285' fill='none' stroke='#e7d450' stroke-width='4' marker-end='url(#arrow)'/>"
     (Text 100 950 'Measure both in Z: 00 and 11 each have probability ½. The Bell state itself cannot factor.' 26)
 ) -join "`n"
-SaveSlide 'slide-52.svg' 'CNOT gate: entangling two qubits' 'H puts the control in ket plus while the target stays in ket zero. CNOT produces the nonfactorable Bell state (ket 00 plus ket 11) divided by sqrt(2). Measuring both qubits in the computational basis yields 00 or 11 with equal probability.' $body '52' 'QUANTUM LOGIC / GATES AND CIRCUITS'
+SaveSlide 'slide-53.svg' 'CNOT gate: entangling two qubits' 'H puts the control in ket plus while the target stays in ket zero. CNOT produces the nonfactorable Bell state (ket 00 plus ket 11) divided by sqrt(2). Measuring both qubits in the computational basis yields 00 or 11 with equal probability.' $body '53' 'QUANTUM LOGIC / GATES AND CIRCUITS'
 
 $hadamardMatrix = @('1/sqrt(2)', '1/sqrt(2)', '1/sqrt(2)', '-1/sqrt(2)')
 $body = @(
@@ -1133,7 +1221,7 @@ $body = @(
     "<text x='1340' y='790' class='math' font-size='40'>$plusZeroKet</text>"
     (Text 100 965 'Still a product state: each joint entry is one amplitude from each qubit multiplied.' 26)
 ) -join "`n"
-SaveSlide 'slide-53.svg' 'Bell state, part 1: H and tensor product' 'Step 1 multiplies the Hadamard unitary transformation by the column (1, 0) to get (1/sqrt(2), 1/sqrt(2)), which is ket plus. Step 2 takes the tensor product with the target column (1, 0), giving (1/sqrt(2), 0, 1/sqrt(2), 0), still a product state.' $body '53' 'QUANTUM LOGIC / GATES AND CIRCUITS'
+SaveSlide 'slide-54.svg' 'Bell state, part 1: H and tensor product' 'Step 1 multiplies the Hadamard unitary transformation by the column (1, 0) to get (1/sqrt(2), 1/sqrt(2)), which is ket plus. Step 2 takes the tensor product with the target column (1, 0), giving (1/sqrt(2), 0, 1/sqrt(2), 0), still a product state.' $body '54' 'QUANTUM LOGIC / GATES AND CIRCUITS'
 
 $body = @(
     (Text 100 245 'Bell state, part 2: CNOT entangles' 68 'heading')
@@ -1156,7 +1244,7 @@ $body = @(
     (Text 1015 845 'No two single-qubit columns multiply to this.' 25)
     (Text 100 955 'Example 5 displays each nonzero amplitude, 1/√2, rounded to 0.7071.' 28)
 ) -join "`n"
-SaveSlide 'slide-54.svg' 'Bell state, part 2: CNOT entangles' 'CNOT swaps the last two rows to give (1/sqrt(2), 0, 0, 1/sqrt(2)). Measuring both qubits in Z gives 00 or 11 with equal probability, just like a classical mixture. What distinguishes this Bell state is the coherent superposition: no product of two single-qubit columns gives these amplitudes.' $body '54' 'QUANTUM LOGIC / GATES AND CIRCUITS'
+SaveSlide 'slide-55.svg' 'Bell state, part 2: CNOT entangles' 'CNOT swaps the last two rows to give (1/sqrt(2), 0, 0, 1/sqrt(2)). Measuring both qubits in Z gives 00 or 11 with equal probability, just like a classical mixture. What distinguishes this Bell state is the coherent superposition: no product of two single-qubit columns gives these amplitudes.' $body '55' 'QUANTUM LOGIC / GATES AND CIRCUITS'
 
 $codeColors = @{
     namespace = '#e7d450'; import = '#e7d450'; operation = '#8da9ff'; use = '#8da9ff'
@@ -1169,27 +1257,27 @@ $codeColors = @{
 }
 $codeExamples = @(
     @{
-        Number = 1; Slide = 56; Amplitudes = @(1.0, 0.0); Title = 'Your first qubit in Q#'
+        Number = 1; Slide = 57; Amplitudes = @(1.0, 0.0); Title = 'Your first qubit in Q#'
         Notes = @('Default state: ket zero.', 'Diagnostics, not measurement.', 'Only nonzero amplitudes are listed.')
         Description = 'Syntax-highlighted Q# from the runnable example-1 project. The operation allocates one qubit, automatically initialized to ket zero, and calls Std.Diagnostics.DumpMachine to print the simulator state. A drawn table lists the single nonzero basis state: ket zero has amplitude 1 and probability 100 percent with phase zero. Diagnostics inspect the local simulator without measuring the qubit.'
     }
     @{
-        Number = 2; Slide = 57; Amplitudes = @(0.0, 1.0); Title = 'Flip a qubit with the X gate'
+        Number = 2; Slide = 58; Amplitudes = @(0.0, 1.0); Title = 'Flip a qubit with the X gate'
         Notes = @('X flips ket zero to ket one.', 'Dump the state before resetting.', 'Reset to zero before releasing.')
         Description = 'Syntax-highlighted Q# from the runnable example-2 project. The operation allocates a qubit in ket zero, applies X, and prints the simulator state with DumpMachine. A drawn table lists the single nonzero basis state: ket one has amplitude 1 and probability 100 percent with phase zero. Reset returns the qubit to ket zero after diagnostics so it can be safely released.'
     }
     @{
-        Number = 3; Slide = 58; Amplitudes = @([Math]::Sqrt(0.5), [Math]::Sqrt(0.5)); Title = 'Create a superposition with H'
+        Number = 3; Slide = 59; Amplitudes = @([Math]::Sqrt(0.5), [Math]::Sqrt(0.5)); Title = 'Create a superposition with H'
         Notes = @('H creates an equal superposition.', 'Both outcomes have 50% probability.', 'Dump the state before resetting.')
         Description = 'Syntax-highlighted Q# from the runnable example-3 project. The operation allocates a qubit in ket zero and applies H to prepare ket plus. A drawn table shows both ket zero and ket one with amplitude 1/sqrt(2), displayed as 0.7071 + 0i, probability 50 percent, and phase zero. DumpMachine inspects this superposition before Reset returns the qubit to zero for safe release.'
     }
     @{
-        Number = 4; Slide = 59; Amplitudes = @(0.5, [Math]::Sqrt(0.75)); Title = 'A 25% / 75% superposition with Ry'
+        Number = 4; Slide = 60; Amplitudes = @(0.5, [Math]::Sqrt(0.75)); Title = 'A 25% / 75% superposition with Ry'
         Notes = @('Ry rotates by 120 degrees.', 'Probabilities: 25% zero, 75% one.', 'Both amplitudes are real and positive.')
         Description = 'Syntax-highlighted Q# from the runnable example-4 project. Starting in ket zero, Ry rotates by 2 pi/3 radians, or 120 degrees. The resulting amplitudes are 1/2 for ket zero and sqrt(3)/2 for ket one, displayed as 0.5000 and 0.8660. The table shows probabilities 25 and 75 percent and zero phase for both states. DumpMachine precedes Reset for safe release.'
     }
     @{
-        Number = 5; Slide = 60; Amplitudes = @([Math]::Sqrt(0.5), 0.0, 0.0, [Math]::Sqrt(0.5)); Title = 'Entangle two qubits with H and CNOT'
+        Number = 5; Slide = 61; Amplitudes = @([Math]::Sqrt(0.5), 0.0, 0.0, [Math]::Sqrt(0.5)); Title = 'Entangle two qubits with H and CNOT'
         Notes = @('H then CNOT creates a Bell state.', 'Measuring both in Z: 00 or 11, 50% each.', 'DumpMachine inspects amplitudes, not shots.')
         Description = 'H then CNOT prepares the Bell state (ket 00 plus ket 11) divided by sqrt(2). DumpMachine inspects amplitudes, not measurement shots: the two nonzero amplitudes are exactly 1/sqrt(2), displayed as 0.7071. Measuring both in the computational basis would give 00 or 11 with 50 percent probability each.'
     }
@@ -1273,36 +1361,22 @@ $body = @(
     (Text 155 845 'RESULT  /  143 = 11 × 13' 34 'heading')
     (Text 100 920 'Call Sample.FactorSemiprimeInteger(143) for this example. Sample.Main() uses 999997.' 24)
 ) -join "`n"
-SaveSlide 'slide-61.svg' 'Example 6: Shor''s algorithm in Q#' "Worked input: 143. If the random base shares no factor with 143, phase estimation and continued fractions give a candidate period. An even candidate can reveal a factor through a greatest common divisor; unsuitable attempts are retried. Sample.FactorSemiprimeInteger(143) returns 11 and 13 in either order; Sample.Main() uses 999997." $body '61' 'QUANTUM CODE / EXAMPLE 6'
+SaveSlide 'slide-62.svg' 'Example 6: Shor''s algorithm in Q#' "Worked input: 143. If the random base shares no factor with 143, phase estimation and continued fractions give a candidate period. An even candidate can reveal a factor through a greatest common divisor; unsuitable attempts are retried. Sample.FactorSemiprimeInteger(143) returns 11 and 13 in either order; Sample.Main() uses 999997." $body '62' 'QUANTUM CODE / EXAMPLE 6'
 
 $body = @(
     (Text 100 245 'Any questions?' 64 'heading')
     '<rect x="100" y="295" width="180" height="8" fill="url(#accent)"/>'
     "<a href='$repoUrl'><image x='100' y='365' width='440' height='440' href='$qrCode'/></a>"
-    '<g class="closing-takeaways" font-size="34" text-anchor="middle" transform="translate(0 53)">'
+    '<g class="closing-takeaways" font-size="34" text-anchor="middle" transform="translate(23.55 53)">'
     '<text x="936.45" y="455">Pure states are represented by <tspan fill="#e7d450">vectors</tspan></text>'
     '<text x="936.45" y="515">Gates apply unitary <tspan fill="#e7d450">transformations</tspan></text>'
     '<text x="936.45" y="575">In the chosen basis, P(k) = |aₖ|²</text>'
     '<text x="936.45" y="635">Algorithms can favor <tspan fill="#e7d450">useful outcomes</tspan></text>'
     '</g>'
-    '<defs><linearGradient id="closing-vector-accent" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="138" y2="-184"><stop stop-color="#8da9ff"/><stop offset="1" stop-color="#e7d450"/></linearGradient><marker id="closing-vector-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e7d450"/></marker></defs>'
-    '<g class="closing-bloch-sphere" transform="translate(1560 545) scale(.65)">'
-    '<circle r="340" fill="url(#glow)"/>'
-    '<circle r="230" fill="#091b68" fill-opacity=".5" stroke="url(#accent)" stroke-width="3"/>'
-    '<path d="M-230 0A230 85 0 0 1 230 0" fill="none" stroke="#e7d450" stroke-width="3" stroke-dasharray="7 7" opacity=".55"/>'
-    '<path d="M230 0A230 85 0 0 1-230 0" fill="none" stroke="#e7d450" stroke-width="3"/>'
-    '<path d="M0-230A85 230 0 0 1 0 230" fill="none" stroke="#8da9ff" stroke-width="3" stroke-dasharray="7 7" opacity=".65"/>'
-    '<path d="M0 230A85 230 0 0 1 0-230" fill="none" stroke="#8da9ff" stroke-width="3"/>'
-    '<path d="M0-265V265 M-265 0H265 M100-100L-185 185" fill="none" stroke="#96a8d2" stroke-width="2"/>'
-    '<text x="0" y="-285" text-anchor="middle" class="math" font-size="34">z</text>'
-    '<text x="285" y="10" class="math" font-size="34">x</text>'
-    '<text x="-210" y="215" class="math" font-size="34">y</text>'
-    '<path class="bloch-state-vector" d="M0 0L138-184" fill="none" stroke="url(#closing-vector-accent)" stroke-width="8" marker-end="url(#closing-vector-arrow)"/>'
-    '<circle r="7" fill="#ffffff"/>'
-    '</g>'
+    "<image class='feedback-qr' x='1380' y='365' width='440' height='440' href='$feedbackQrCode'/>"
     (Text 100 940 'Johnny Hooyberghs / Qubits Are Vectors Too' 26)
 ) -join "`n"
-SaveSlide 'slide-62.svg' 'Thank you and questions' 'Pure states are represented by vectors and gates apply unitary transformations. In the chosen basis the probability of outcome k is the squared magnitude of its amplitude; algorithms can favor useful outcomes. Scan or click the QR code for this CloudBrew repository.' $body '62' 'THANK YOU'
+SaveSlide 'slide-63.svg' 'Thank you and questions' 'Pure states are represented by vectors and gates apply unitary transformations. In the chosen basis the probability of outcome k is the squared magnitude of its amplitude; algorithms can favor useful outcomes. Scan or click the left QR code for this CloudBrew repository, and scan the right QR code to give session feedback.' $body '63' 'THANK YOU'
 
 $body = @(
     (Text 100 245 'Your slide title' 72 'heading')
@@ -1317,5 +1391,5 @@ SaveSlide 'slide-template.svg' 'Reusable content template' 'Blank branded conten
 if ($OnlySlides.Count -gt 0) {
     Write-Host "Built selected slides in $slides"
 } else {
-    Write-Host "Built 62 starter slides and slide-template.svg in $slides"
+    Write-Host "Built 63 starter slides and slide-template.svg in $slides"
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
-<title id="title">X gate: unitary transformation</title>
-<desc id="description">Pauli X unitary transformation applied to a concrete input column, then reversed. Every gate preserves normalization and can be undone.</desc>
+<title id="title">X gate: circuit and unitary transformation</title>
+<desc id="description">Pauli X circuit with input and output kets, its unitary transformation, and its action on both basis states.</desc>
 <defs>
   <clipPath id="speaker-photo-clip"><circle cx="360" cy="560" r="215"/></clipPath>
   <style>
@@ -33,47 +33,25 @@
 <rect width="1920" height="8" fill="url(#accent)"/>
 <text x="100" y="100" font-size="20" class="label">QUANTUM LOGIC / GATES AND CIRCUITS</text>
 <image x='1500' y='55' width='320' height='83' href='data:image/png;base64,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'/>
-<text x="100" y="245" font-size="68" class="heading">X gate: multiply and reverse</text>
-<text x='100' y='315' class='math' font-size='36'>|0&#x27E9; &#x2192; |1&#x27E9; &#x2192; |0&#x27E9;</text>
-<text x="100" y="955" font-size="28" class="">Every gate is unitary: it keeps the vector normalized and can always be undone.</text><g class='gate-matrix-2' transform='translate(380 380)'>
+<text x="100" y="245" font-size="68" class="heading">X gate: circuit and unitary transformation</text>
+<text x="100" y="315" font-size="28" class="">Pauli X</text>
+<text x='540' y='465' text-anchor='middle' class='math' font-size='54'>|0&#x27E9;</text>
+<path d="M620 450H1300" stroke="#e2e7f4" stroke-width="4"/>
+<rect x="895" y="395" width="130" height="110" rx="10" fill="#091b68" stroke="#e7d450" stroke-width="3"/>
+<text x='960' y='468' text-anchor='middle' class='math' font-size='54'>X</text>
+<text x='1380' y='465' text-anchor='middle' class='math' font-size='54'>|1&#x27E9;</text>
+<g class='circuit-transformation' transform='translate(59 0)'>
+<text x='520' y='765' class='math' font-size='54'>X =</text>
+<g class='gate-matrix-2' transform='translate(690 620)'>
 <path d="M18 0H0V250H18 M302 0H320V250H302" fill="none" stroke="#ffffff" stroke-width="4"/>
 <text x='80' y='81' text-anchor='middle' class='math' font-size='48'>0</text>
 <text x='240' y='81' text-anchor='middle' class='math' font-size='48'>1</text>
 <text x='80' y='201' text-anchor='middle' class='math' font-size='48'>1</text>
 <text x='240' y='201' text-anchor='middle' class='math' font-size='48'>0</text>
 </g>
-<g class='gate-column-2' transform='translate(800 380)'>
-<path d="M18 0H0V250H18 M132 0H150V250H132" fill="none" stroke="#ffffff" stroke-width="4"/>
-<text x='75' y='81' text-anchor='middle' class='math' font-size='48'>1</text>
-<text x='75' y='201' text-anchor='middle' class='math' font-size='48'>0</text>
+<text x='1120' y='705' class='math' font-size='40'>X|0&#x27E9; = |1&#x27E9;</text>
+<text x='1120' y='795' class='math' font-size='40'>X|1&#x27E9; = |0&#x27E9;</text>
 </g>
-<text x='1010' y='520' class='math' font-size='48'>=</text>
-<g class='gate-column-2' transform='translate(1120 380)'>
-<path d="M18 0H0V250H18 M132 0H150V250H132" fill="none" stroke="#ffffff" stroke-width="4"/>
-<text x='75' y='81' text-anchor='middle' class='math' font-size='48'>0</text>
-<text x='75' y='201' text-anchor='middle' class='math' font-size='48'>1</text>
-</g>
-<text x='1330' y='520' class='math' font-size='48'>=</text>
-<text x='1420' y='520' class='math' font-size='48'>|1&#x27E9;</text><g class='gate-matrix-2' transform='translate(380 665)'>
-<path d="M18 0H0V250H18 M302 0H320V250H302" fill="none" stroke="#ffffff" stroke-width="4"/>
-<text x='80' y='81' text-anchor='middle' class='math' font-size='48'>0</text>
-<text x='240' y='81' text-anchor='middle' class='math' font-size='48'>1</text>
-<text x='80' y='201' text-anchor='middle' class='math' font-size='48'>1</text>
-<text x='240' y='201' text-anchor='middle' class='math' font-size='48'>0</text>
-</g>
-<g class='gate-column-2' transform='translate(800 665)'>
-<path d="M18 0H0V250H18 M132 0H150V250H132" fill="none" stroke="#ffffff" stroke-width="4"/>
-<text x='75' y='81' text-anchor='middle' class='math' font-size='48'>0</text>
-<text x='75' y='201' text-anchor='middle' class='math' font-size='48'>1</text>
-</g>
-<text x='1010' y='805' class='math' font-size='48'>=</text>
-<g class='gate-column-2' transform='translate(1120 665)'>
-<path d="M18 0H0V250H18 M132 0H150V250H132" fill="none" stroke="#ffffff" stroke-width="4"/>
-<text x='75' y='81' text-anchor='middle' class='math' font-size='48'>1</text>
-<text x='75' y='201' text-anchor='middle' class='math' font-size='48'>0</text>
-</g>
-<text x='1330' y='805' class='math' font-size='48'>=</text>
-<text x='1420' y='805' class='math' font-size='48'>|0&#x27E9;</text>
 <path d="M100 985H1820" stroke="#304580"/>
 <a href='https://github.com/Djohnnie/QubitsAreVectorsToo-CloudBrew-2026'><text x="100" y="1030" font-size="24" class="">github.com/Djohnnie/QubitsAreVectorsToo-CloudBrew-2026</text></a>
 <text x='1820' y='1032' text-anchor='end' font-size='24' fill='#ffffff'>42</text>

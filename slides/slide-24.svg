@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
-<title id="title">Normalized qubit amplitudes</title>
-<desc id="description">A pure qubit state is alpha ket zero plus beta ket one. The squared magnitudes of alpha and beta are the computational-basis probabilities and sum to one.</desc>
+<title id="title">Qubits in superposition</title>
+<desc id="description">A pure qubit state is alpha ket zero plus beta ket one. Alpha and beta are amplitudes, not probabilities.</desc>
 <defs>
   <clipPath id="speaker-photo-clip"><circle cx="360" cy="560" r="215"/></clipPath>
   <style>
@@ -47,7 +47,6 @@
   <text x="-8.25" y="-2.5" text-anchor="middle" class="math" font-size="100">1</text>
 </g>
 </g>
-<text x="960" y="700" text-anchor="middle" class="math" font-size="64">|<tspan fill="url(#accent)" font-weight="700">&#x03B1;</tspan>|&#xB2; + |<tspan fill="url(#accent)" font-weight="700">&#x03B2;</tspan>|&#xB2; = 1</text>
 <path d="M100 985H1820" stroke="#304580"/>
 <a href='https://github.com/Djohnnie/QubitsAreVectorsToo-CloudBrew-2026'><text x="100" y="1030" font-size="24" class="">github.com/Djohnnie/QubitsAreVectorsToo-CloudBrew-2026</text></a>
 <text x='1820' y='1032' text-anchor='end' font-size='24' fill='#ffffff'>24</text>

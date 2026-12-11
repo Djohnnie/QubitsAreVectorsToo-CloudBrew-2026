@@ -20,7 +20,7 @@ To regenerate only selected numbered slides without touching the others:
 ```
 
 Edit the content and layouts in `build-slides.ps1` and rerun it. It regenerates
-`slide-01.svg` through `slide-62.svg` and `slide-template.svg`, including embedded
+`slide-01.svg` through `slide-63.svg` and `slide-template.svg`, including embedded
 fonts, the conference and Zure logos, speaker photo, and QR code from `_resources`.
 **Regeneration overwrites those SVG files.**
 Make lasting slide changes in the generator or its source assets, not in the
@@ -38,16 +38,18 @@ The wordmark, icon, and subtle cloud background are local copies of the site's
 `img/logo.png`, `img/logo.svg`, and `img/cloud.png`. Fonts are embedded for offline
 viewing; Montserrat is distributed under the accompanying SIL Open Font License.
 Diagrams use yellow highlights and light-blue secondary strokes for contrast.
-The QR on slides 3 and 62 embeds `_resources\qrcode.svg`. Its pixels must
+The QR on slides 3 and 63 embeds `_resources\qrcode.svg`. Its pixels must
 encode the same direct CloudBrew repository URL as the generator's `$repoUrl`.
+Slide 63 also shows the session feedback QR from `_resources\feedback.svg` on
+the right, mirroring the repository QR (440 x 440 at x=1380, y=365).
 
-The Q# text shown on slides 56–60 is stored in `_resources\code`. These are
+The Q# text shown on slides 57–61 is stored in `_resources\code`. These are
 display copies; the six runnable Q# projects are in [`examples`](../examples/).
-Slide 61 uses 143 as a worked input for example 6, not its default input.
+Slide 62 uses 143 as a worked input for example 6, not its default input.
 
-Slides 2–62 include a small linked repository caption in the footer; slide
+Slides 2–63 include a small linked repository caption in the footer; slide
 numbers remain aligned at the far right. The title slide has no footer.
-Except for the inset photo captions on slides 17–19, the slides and
+Except for the inset photo captions on slides 18–20, the slides and
 template include the Zure logo in white at x=1526, y=880,
 with a 294 x 75 size, above the footer area.
 

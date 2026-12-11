@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1920 1080" role="img" aria-labelledby="title description">
-<title id="title">Complex qubit amplitudes</title>
-<desc id="description">A pure qubit state has complex amplitudes alpha equals a plus bi and beta equals c plus di, where a, b, c, and d are real numbers and i squared equals minus one.</desc>
+<title id="title">Normalized qubit amplitudes</title>
+<desc id="description">A pure qubit state is alpha ket zero plus beta ket one. The squared magnitudes of alpha and beta are the computational-basis probabilities and sum to one.</desc>
 <defs>
   <clipPath id="speaker-photo-clip"><circle cx="360" cy="560" r="215"/></clipPath>
   <style>
@@ -48,8 +48,6 @@
 </g>
 </g>
 <text x="960" y="700" text-anchor="middle" class="math" font-size="64">|<tspan fill="url(#accent)" font-weight="700">&#x03B1;</tspan>|&#xB2; + |<tspan fill="url(#accent)" font-weight="700">&#x03B2;</tspan>|&#xB2; = 1</text>
-<text x="960" y="820" text-anchor="middle" class="math" font-size="52" font-style="normal"><tspan fill="url(#accent)" font-weight="700">&#x03B1;</tspan> = a + b<tspan font-style="italic">i</tspan><tspan dx="90" fill="url(#accent)" font-weight="700">&#x03B2;</tspan> = c + d<tspan font-style="italic">i</tspan></text>
-<text x="100" y="930" font-size="28">a, b, c, d are real numbers; <tspan class="math" font-style="italic" style="fill:#e2e7f4">i</tspan>&#xB2; = &#x2212;1.</text>
 <path d="M100 985H1820" stroke="#304580"/>
 <a href='https://github.com/Djohnnie/QubitsAreVectorsToo-CloudBrew-2026'><text x="100" y="1030" font-size="24" class="">github.com/Djohnnie/QubitsAreVectorsToo-CloudBrew-2026</text></a>
 <text x='1820' y='1032' text-anchor='end' font-size='24' fill='#ffffff'>25</text>

@@ -19,8 +19,8 @@ namespace Sample {
         //let n = 143; // 11*13;
         // You can try these other examples for a lengthier computation.
         // let n = 16837; // = 113*149
-        // let n = 22499; // = 149*151
-        let n = 999997;
+        let n = 22499; // = 149*151
+        // let n = 999997;
 
         // Use Shor's algorithm to factor a semiprime integer.
         let (a, b) = FactorSemiprimeInteger(n);
